@@ -1,0 +1,186 @@
+/* main.css - Bulma Dark Mode Overrides */
+
+/* Part 1: 全局自定义样式 (不依赖 Bulma)
+-------------------------------------------------- */
+html {
+  /* 添加细微的网格背景 */
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  /* 设定基础背景色 */
+  background-color: #121212;
+}
+
+.glowing-text {
+  color: #00d1b2;
+  text-shadow: 0 0 5px rgba(0, 209, 178, 0.7);
+}
+
+.animated-gradient-logo {
+  --bg-size: 400%;
+  --color-one: #00d1b2;
+  --color-two: #485fc7;
+  background: linear-gradient(90deg, var(--color-one), var(--color-two), var(--color-one)) 0 0 / var(--bg-size) 100%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: move-bg 8s linear infinite;
+}
+
+@keyframes move-bg {
+  to {
+    background-position: var(--bg-size) 0;
+  }
+}
+
+/* Part 2: Bulma 基础样式覆盖
+-------------------------------------------------- */
+body {
+  color: #EAEAEA;
+}
+
+strong {
+  color: #ffffff;
+}
+
+a:hover {
+  color: #00d1b2; /* $primary color */
+}
+
+/* Part 3: Bulma 组件样式覆盖
+-------------------------------------------------- */
+
+/* Box & Card */
+.box,
+.card {
+  background-color: #ffffff00;
+  box-shadow: none;
+}
+
+.card-header {
+  box-shadow: none;
+}
+
+/* Form Inputs (Input, Textarea) */
+.input,
+.textarea {
+  background-color: #2e2e2e;
+  border-color: #444;
+  color: #EAEAEA;
+}
+
+.input:hover,
+.textarea:hover,
+.input:focus,
+.textarea:focus {
+  border-color: #00d1b2; /* $primary color on focus/hover */
+  box-shadow: none; /* 移除默认的蓝色阴影 */
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(234, 234, 234, 0.5);
+}
+
+/* Pagination */
+.pagination-link,
+.pagination-previous,
+.pagination-next {
+  background-color: #2e2e2e;
+  border-color: #444;
+  color: #EAEAEA;
+}
+
+.pagination-link:hover,
+.pagination-previous:hover,
+.pagination-next:hover {
+  border-color: #555;
+  color: #ffffff;
+}
+
+.pagination-link.is-current {
+  background-color: #00d1b2; /* $primary color */
+  border-color: #00d1b2;
+  color: #222324; /* $dark color */
+}
+
+:root {
+  --bulma-background: #15181b;
+  --bulma-text: #eaeaea;
+  --bulma-box-background: #181d21;
+  --bulma-card-background: #181d21;
+  --bulma-section-background: #15181b;
+  --bulma-notification-background-l: 16%;
+  --bulma-notification-color-l: #eaeaea;
+  --bulma-notification-color: #eaeaea;
+  --bulma-notification-background: #22252a;
+  --bulma-message-background: #181d21;
+  --bulma-message-body-background: #1e2126;
+  --bulma-message-header-background: #181d21;
+  --bulma-message-header-color: #eaeaea;
+}
+
+.notification,
+.notification.is-light,
+.notification.is-info.is-light,
+.notification.is-success.is-light,
+.notification.is-warning.is-light,
+.notification.is-danger.is-light {
+  background: #22252a !important;
+  color: #eaeaea !important;
+  --bulma-notification-background-l: 16% !important;
+  --bulma-notification-color: #eaeaea !important;
+  --bulma-notification-color-l: #eaeaea !important;
+  border: none;
+}
+
+@media (prefers-color-scheme: dark), (prefers-color-scheme: light) {
+  :root {
+    --bulma-background: #15181b;
+    --bulma-text: #eaeaea;
+    --bulma-notification-background-l: 16%;
+    --bulma-notification-color-l: #eaeaea;
+  }
+}
+
+/* 定义动画关键帧 */
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 基础动画样式 */
+.login-bg-base {
+  overflow: hidden;
+  background-size: 500% 500% !important;
+  /* 强制指定动画播放状态 */
+  animation: gradient-animation 16s ease infinite;
+  animation-play-state: running;
+}
+
+/* 定义多个独立的渐变色主题 */
+.theme-purple-sky {
+  background: linear-gradient(135deg, #e0c3fc, #8ec5fc, #6a82fb, #fc5c7d, #e0c3fc);
+}
+.theme-deep-ocean {
+  background: linear-gradient(to right, #ec77ab 0%, #7873f5 100%);
+}
+.theme-sunrise {
+  background: linear-gradient(-225deg, #5271C4 0%, #B19FFF 48%, #ECA1FE 100%);
+}
+
+/* 即使在“减弱动态效果”模式下，也为我们的特定背景强制启用动画。
+   这是一个有意的覆盖，用于确保设计效果。
+*/
+@media (prefers-reduced-motion: reduce) {
+  body.login-bg-base {
+    animation: gradient-animation 16s ease infinite;
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
